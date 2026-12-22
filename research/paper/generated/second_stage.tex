@@ -1,0 +1,22 @@
+\begin{table*}[t]\centering\small
+\caption{Second stage on identical candidate sets (BM25@20 union dense@20): baselines, AMRA and ablations (learned rows: mean of 3 seeds).}\label{tab:second}
+\begin{tabular}{lrrrr}\toprule
+System & MRR@10 & nDCG@10 & R@1 & R@5 \\\midrule
+AMRA - intent & 0.876 & 0.900 & 0.817 & 0.958 \\
+AMRA (query-conditioned, all signals) & 0.876 & 0.900 & 0.817 & 0.958 \\
+AMRA - quality & 0.876 & 0.900 & 0.816 & 0.958 \\
+AMRA - completeness & 0.876 & 0.900 & 0.816 & 0.958 \\
+AMRA - evidence & 0.876 & 0.900 & 0.816 & 0.958 \\
+AMRA - keyword & 0.876 & 0.899 & 0.814 & 0.958 \\
+AMRA - semantic & 0.875 & 0.899 & 0.815 & 0.957 \\
+Cross-encoder rerank & 0.875 & 0.899 & 0.813 & 0.957 \\
+Learned global weights (no query conditioning) & 0.875 & 0.899 & 0.814 & 0.957 \\
+BM25 only & 0.872 & 0.897 & 0.810 & 0.955 \\
+AMRA - rerank & 0.872 & 0.896 & 0.810 & 0.955 \\
+AMRA cheap signals only & 0.872 & 0.896 & 0.810 & 0.955 \\
+Fixed uniform weights (all signals) & 0.856 & 0.884 & 0.785 & 0.950 \\
+Fixed hybrid 0.5/0.5 (dense+BM25) & 0.842 & 0.873 & 0.768 & 0.935 \\
+RRF (candidate order) & 0.500 & 0.594 & 0.342 & 0.705 \\
+Dense only & 0.140 & 0.180 & 0.077 & 0.223 \\
+\bottomrule\end{tabular}
+\end{table*}

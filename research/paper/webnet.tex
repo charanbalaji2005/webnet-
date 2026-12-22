@@ -1,0 +1,108 @@
+% WebNet paper (IEEE conference format). Every number in this document comes from
+% benchmarks/*.json via research/generate_tables.py (writes generated/*.tex).
+% Build: python research/generate_tables.py && cd research/paper && pdflatex webnet && bibtex webnet && pdflatex webnet && pdflatex webnet
+\IfFileExists{IEEEtran.cls}{\documentclass[conference]{IEEEtran}\def\webnetieee{1}}{\documentclass[10pt,twocolumn]{article}\usepackage[margin=0.75in]{geometry}}
+\usepackage{booktabs,amsmath,amssymb,graphicx,hyperref}
+\providecommand{\IEEEauthorblockN}[1]{#1}
+\input{generated/macros.tex}
+
+\begin{document}
+\title{WebNet: Lightweight Neural Information Retrieval with Adaptive Multi-Signal Ranking and Confidence-Aware Evidence Extraction}
+\author{\IEEEauthorblockN{WebNet contributors}}
+\maketitle
+
+\begin{abstract}
+We present WebNet, a family of small Transformer encoders trained from random initialisation for query understanding,
+dense retrieval, cross-encoder reranking, source-quality estimation and extractive evidence selection, together with
+AMRA, a ranking layer that learns query-conditioned weights over heterogeneous relevance signals and skips expensive
+signals when a cheap ranking is already confident. The encoder combines rotary position embeddings, RMSNorm, SwiGLU and
+grouped-query attention. We release the complete training, indexing, crawling and serving stack. In a deliberately
+small, CPU-only validation study on SQuAD~2.0 passage retrieval (\NumTestQueries{} test questions over \NumPassages{}
+passages), our \EmbedParams{}-parameter dense retriever reaches MRR@10 \DenseMRR{} against \BMMRR{} for BM25, and the
+best second-stage system reaches MRR@10 \BestSecondMRR{} (\BestSecondName). \AmraClaim{} These results characterise the
+pipeline under a minutes-long training budget, not the capability of fully trained models.
+\end{abstract}
+
+\section{Introduction}
+Retrieval-augmented systems need retrievers that are cheap to run, auditable and attributable. Large general-purpose
+embedding models are accurate but costly, and their rankings rarely expose why a document ranked highly. WebNet targets
+the opposite end: models of 5--25M parameters, interpretable ranking signals, verbatim evidence spans with character
+offsets, and a ranking layer whose per-query signal weights can be inspected. Our contributions are (i)~a retrieval-oriented
+encoder and five task heads trained from scratch; (ii)~AMRA, a gated, missing-signal-aware, calibrated ranking layer with
+early exit and learned candidate selection; (iii)~an open, tested implementation of the full stack including an
+SSRF-safe crawler; and (iv)~an evaluation protocol with ablations and paired significance tests, which we apply honestly
+to small checkpoints.
+
+\section{Related Work}
+Lexical retrieval with BM25~\cite{robertson2009bm25} remains a strong baseline. Dense dual encoders such as DPR~\cite{karpukhin2020dpr}
+are trained with contrastive InfoNCE objectives~\cite{oord2018cpc}; late interaction (ColBERT~\cite{khattab2020colbert}) and
+learned sparse models (SPLADE~\cite{formal2021splade}) trade cost for accuracy. Matryoshka representation learning~\cite{kusupati2022matryoshka}
+trains nested embeddings. Reciprocal rank fusion~\cite{cormack2009rrf} is a robust training-free hybrid. Our encoder uses
+rotary embeddings~\cite{su2024roformer}, RMSNorm~\cite{zhang2019rmsnorm}, SwiGLU~\cite{shazeer2020glu} and grouped-query
+attention~\cite{ainslie2023gqa}. Early exiting~\cite{xin2020deebert} and calibration~\cite{guo2017calibration} motivate AMRA's
+cascade and probability head. We evaluate on SQuAD~2.0~\cite{rajpurkar2018squad2}; MS MARCO~\cite{nguyen2016msmarco} and
+BEIR~\cite{thakur2021beir} are supported by the code but were not available in our build environment.
+
+\section{Problem Formulation}
+Given a query $q$ and a corpus $\mathcal{D}$, return a ranked list of passages with, for each, a relevance score, an
+evidence span $e\subseteq d$ with source offsets (or an abstention), a source-quality estimate and an uncertainty.
+
+\section{Model Architecture}
+All models share a bidirectional pre-norm encoder with RoPE, RMSNorm, SwiGLU feed-forward layers and grouped-query
+attention computed with fused scaled-dot-product attention. Table~\ref{tab:models} lists the counted parameters.
+\input{generated/models.tex}
+
+\section{Mathematical Formulation}
+\textbf{Retrieval.} With normalised embeddings $\mathbf{q}_i,\mathbf{d}_j$ and Matryoshka prefixes $m\in\mathcal{M}$,
+\begin{equation}
+\mathcal{L}_{\text{emb}} = \frac{1}{|\mathcal{M}|}\sum_{m\in\mathcal{M}} -\log \frac{\exp(\mathbf{q}^{(m)}_i\!\cdot\mathbf{d}^{(m)}_i/\tau)}{\sum_j \exp(\mathbf{q}^{(m)}_i\!\cdot\mathbf{d}^{(m)}_j/\tau)},
+\end{equation}
+where the denominator runs over in-batch positives and mined hard negatives.
+
+\textbf{AMRA.} For signals $s_k(q,d)\in[0,1]$ with availability $a_k(d)$ and query descriptor $\phi(q)$,
+\begin{equation}
+w(q)=\operatorname{softmax}_{k:\bar a_k(q)=1}\big(g([\phi(q);\bar a(q)])\big),
+\end{equation}
+\begin{equation}
+\mathrm{RankingScore}(q,d)=\sum_k \tilde w_k(q,d)\,s_k(q,d),
+\end{equation}
+with $\tilde w_k = w_k a_k / \sum_j w_j a_j$, calibrated probability $p=\sigma(\alpha\cdot\mathrm{score}+\beta)$ and uncertainty
+from weighted signal disagreement plus gate entropy. Training minimises listwise softmax cross-entropy plus binary
+cross-entropy on $p$.
+
+\section{Training Methodology}
+\TrainingDescription{}
+
+\section{Experimental Setup}
+Corpus: the \NumPassages{} paragraphs of the official SQuAD~2.0 development set, used as the test set; queries: its
+\NumTestQueries{} answerable questions. Training uses 90\% of the training-set articles; validation uses the remaining 10\%;
+article titles are disjoint across splits. \ContaminationSentence{} Second-stage systems rerank the same candidate set (the union of BM25 top-20 and dense top-20, at most \CandDepth{}
+passages, presented in RRF order; candidate recall \CandRecall{}) for \NumRerankQueries{} randomly sampled test
+queries. AMRA is trained on \NumAmraTrain{} validation queries. Learned variants are averaged over three seeds.
+
+\section{Results}
+\input{generated/first_stage.tex}
+\input{generated/second_stage.tex}
+\input{generated/extraction.tex}
+
+\section{Ablation Studies}
+Table~\ref{tab:second} includes leave-one-signal-out variants of AMRA and query-independent learned weights.
+\AblationSentence{}
+
+\section{Computational Efficiency}
+\input{generated/efficiency.tex}
+
+\section{Limitations}
+The checkpoints evaluated here were trained on CPU for minutes at reduced size, on one English dataset, with weak labels
+for query understanding and source quality; external neural baselines (MiniLM, BGE, SPLADE, ColBERT, DPR) could not be
+run because their weights were unavailable in the build environment. Source-quality scores are page-quality heuristics,
+not fact verification. The temporal signal was unavailable because the benchmark passages carry no dates.
+
+\section{Conclusion}
+WebNet provides a complete, tested stack for small, attributable neural retrieval. The measured numbers establish a
+reproducible starting point; training the target-size models on web-scale data is required before drawing conclusions
+about their competitiveness.
+
+\IfFileExists{IEEEtran.bst}{\bibliographystyle{IEEEtran}}{\bibliographystyle{ieeetr}}
+\bibliography{references}
+\end{document}

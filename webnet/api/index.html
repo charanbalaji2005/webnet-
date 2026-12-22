@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebNet Search</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#18213e;background:#fafbff;font:15px system-ui,sans-serif;--blue:#5146dc}
+header,form,nav,button,.brand,#examples{display:flex;align-items:center}
+header{justify-content:space-between;padding:24px 5%}
+.brand{font-size:21px;font-weight:750;letter-spacing:-1px;gap:9px;color:inherit}
+a{text-decoration:none;color:var(--blue)}
+a:hover{text-decoration:underline}
+header>a:last-child{color:#535c76;font-size:14px}
+main{width:min(710px,92%);margin:clamp(55px,15vh,180px) auto 80px;text-align:center}
+h1{font-size:clamp(52px,8vw,82px);letter-spacing:-.07em;line-height:1;margin:0 0 32px;font-weight:750}
+span{color:var(--blue)}
+nav{margin:0 auto 18px;background:#ebedf7;width:fit-content;border-radius:30px;padding:4px}
+button{font:600 14px system-ui;color:#57617c;border:none;background:none;cursor:pointer;padding:10px 18px;border-radius:28px;gap:8px}
+button:hover{color:var(--blue)}
+[aria-pressed=true]{color:var(--blue);background:white;box-shadow:0 1px 5px #18213e1f}
+form{background:white;border:1px solid #d7dced;box-shadow:0 10px 35px #38399310,0 2px 6px #23275a08;border-radius:35px;padding:7px 8px 7px 22px;gap:12px;color:#757f9c}
+form:focus-within{border-color:#8981f3}
+input{flex:1;min-width:0;border:none;outline:none;font:17px system-ui;color:inherit;background:none}
+input:focus,input:valid{color:#18213e}
+form button{background:var(--blue);color:white;padding:15px 23px}
+form button:hover{color:white;background:#392dbb}
+#examples{justify-content:center;gap:8px;flex-wrap:wrap;margin:23px auto;color:#68708b;font-size:13px}
+#examples button{background:#fff9;border:1px solid #dfe3f2;font-size:13px;font-weight:500;padding:7px 13px}
+#status{color:#58617d;line-height:1.6}
+article{text-align:left;background:white;border:1px solid #e0e4f1;padding:22px;border-radius:18px;margin:14px 0;overflow-wrap:anywhere}
+h2{font-size:19px;margin:6px 0}
+article p{line-height:1.65;color:#47516b;margin:8px 0 0;white-space:pre-wrap}
+small{color:#697491}
+canvas{position:fixed;bottom:0;left:0;width:100%;height:32vh;z-index:-1;pointer-events:none}
+body.active main{margin-top:25px}
+.active h1,.active #examples{display:none}
+.active canvas{visibility:hidden}
+article button{color:var(--blue);padding:10px 0 0}
+@media(max-width:500px){button{padding:10px 13px}form{padding-left:14px;gap:6px}form button{padding:13px}input{font-size:16px}main{margin-top:9vh}canvas{height:22vh}}
+</style>
+<header>
+<a class="brand" href="/"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5146dc"/><path d="M7 11l6 15 5-12 5 12 6-15" stroke="white" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>WebNet</a>
+<a href="/docs">API docs ↗</a>
+</header>
+<main>
+<h1>Web<span>Net</span></h1>
+<nav aria-label="Search source">
+<button aria-pressed="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h7l2 3h9v11H3z"/></svg>Local docs</button>
+<button aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>Live web</button>
+</nav>
+<form>
+<svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+<input type="search" required maxlength="1000" aria-label="Search query" autocomplete="off">
+<button>Search</button>
+</form>
+<div id="examples"></div>
+<p id="status" role="status"></p>
+<section id="results" aria-label="Search results"></section>
+</main>
+<canvas aria-hidden="true"></canvas>
+<script>
+const $=s=>document.querySelector(s), input=$('input'), results=$('#results'), message=$('#status')
+let live=false, request
+function reset(){
+  request?.abort()
+  document.body.classList.remove('active')
+  results.replaceChildren()
+  message.textContent=''
+}
+function selectSource(web){
+  reset()
+  live=web
+  document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(Boolean(i)===live)))
+  input.placeholder=live?'Search the web…':'Search your documents…'
+  const examples=live?['Laptops on Amazon.in','Technology news','Python tutorials']:['Architecture','Training','Datasets']
+  $('#examples').replaceChildren('Try',...examples.map(text=>{
+    const b=document.createElement('button')
+    b.textContent=text
+    b.onclick=()=>{input.value=text; $('form').requestSubmit()}
+    return b
+  }))
+  if(live) message.textContent='Your query will be sent to the configured search provider.'
+}
+$('nav button').onclick=()=>selectSource(false)
+$('nav button:last-child').onclick=()=>selectSource(true)
+selectSource(false)
+input.oninput=()=>{if(!input.value)selectSource(live)}
+function render(hit){
+  const card=document.createElement('article')
+  function add(parent,tag,text){
+    const el=document.createElement(tag)
+    el.textContent=text
+    parent.append(el)
+    return el
+  }
+  const external=/^https?:\/\//i.test(hit.url)
+  add(card,'small',external?hit.url:'Local document')
+  const heading=add(card,'h2','')
+  const title=hit.title||hit.url||'Untitled'
+  if(external){
+    const link=add(heading,'a',title+' ↗')
+    link.href=hit.url
+    link.target='_blank'
+    link.rel='noopener noreferrer'
+  }else heading.textContent=title
+  const text=hit.passage||''
+  const preview=text.length>320?text.slice(0,320)+'…':text
+  const passage=add(card,'p',preview)
+  if(text!==preview){
+    const toggle=add(card,'button','Read more')
+    toggle.setAttribute('aria-expanded','false')
+    toggle.onclick=()=>{
+      const expand=toggle.getAttribute('aria-expanded')==='false'
+      toggle.setAttribute('aria-expanded',String(expand))
+      passage.textContent=expand?text:preview
+      toggle.textContent=expand?'Show less':'Read more'
+    }
+  }
+  results.append(card)
+}
+$('form').onsubmit=async event=>{
+  event.preventDefault()
+  const query=input.value.trim()
+  if(!query)return input.focus()
+  reset()
+  document.body.classList.add('active')
+  message.textContent='Searching…'
+  request=new AbortController()
+  const {signal}=request
+  try{
+    const response=await fetch('/v1/search',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({query,live,top_k:10})})
+    const data=await response.json()
+    if(signal.aborted)return
+    if(!response.ok){
+      message.textContent=typeof data.detail==='string'?data.detail:'Search failed. Please try again.'
+      return
+    }
+    const n=data.results.length
+    message.textContent=n?n+' result'+(n===1?'':'s'):'No results. Try another query.'
+    data.results.forEach(render)
+  }catch(err){if(!signal.aborted)message.textContent='Could not reach WebNet. Check the server and try again.'}
+}
+function draw(){
+  const canvas=$('canvas'), ctx=canvas.getContext('2d'), w=innerWidth,h=canvas.clientHeight
+  canvas.width=w*devicePixelRatio
+  canvas.height=h*devicePixelRatio
+  ctx.scale(devicePixelRatio,devicePixelRatio)
+  for(let i=0;i<44;i++){
+    ctx.beginPath()
+    ctx.strokeStyle='hsla('+(221+i*.85)+',85%,68%,.24)'
+    for(let x=0;x<=w+4;x+=4){
+      const y=.48+i*.011+.2*Math.sin(x/w*6.8-1.6+i*.06)+.09*Math.cos(x/w*12+i*.04)
+      ctx.lineTo(x,h*y)
+    }
+    ctx.stroke()
+  }
+}
+draw()
+window.onresize=draw
+</script>
+</html>

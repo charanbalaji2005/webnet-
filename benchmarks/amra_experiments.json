@@ -1,0 +1,282 @@
+{
+  "signals_present": [
+    "semantic",
+    "keyword",
+    "quality",
+    "evidence",
+    "completeness",
+    "intent",
+    "rerank"
+  ],
+  "train_queries": 600,
+  "test_queries": 600,
+  "candidate_depth": 40,
+  "results": [
+    {
+      "system": "RRF (candidate order)",
+      "seeds": 1,
+      "mrr@10": 0.499505291005291,
+      "ndcg@10": 0.5940288735072327,
+      "recall@1": 0.3416666666666667,
+      "recall@5": 0.705,
+      "recall@10": 0.9
+    },
+    {
+      "system": "Fixed hybrid 0.5/0.5 (dense+BM25)",
+      "seeds": 1,
+      "mrr@10": 0.8417208994708995,
+      "ndcg@10": 0.8734527374808259,
+      "recall@1": 0.7683333333333333,
+      "recall@5": 0.935,
+      "recall@10": 0.9716666666666667
+    },
+    {
+      "system": "BM25 only",
+      "seeds": 1,
+      "mrr@10": 0.8718465608465609,
+      "ndcg@10": 0.8965475419216989,
+      "recall@1": 0.81,
+      "recall@5": 0.955,
+      "recall@10": 0.9716666666666667
+    },
+    {
+      "system": "Dense only",
+      "seeds": 1,
+      "mrr@10": 0.13987367724867725,
+      "ndcg@10": 0.1801629564579622,
+      "recall@1": 0.07666666666666666,
+      "recall@5": 0.22333333333333333,
+      "recall@10": 0.31166666666666665
+    },
+    {
+      "system": "Cross-encoder rerank",
+      "seeds": 1,
+      "mrr@10": 0.8749279100529099,
+      "ndcg@10": 0.8986456714711596,
+      "recall@1": 0.8133333333333334,
+      "recall@5": 0.9566666666666667,
+      "recall@10": 0.97
+    },
+    {
+      "system": "Fixed uniform weights (all signals)",
+      "seeds": 1,
+      "mrr@10": 0.8563240740740742,
+      "ndcg@10": 0.8838164215942739,
+      "recall@1": 0.785,
+      "recall@5": 0.95,
+      "recall@10": 0.9666666666666667
+    },
+    {
+      "system": "AMRA (query-conditioned, all signals)",
+      "seeds": 3,
+      "mrr@10": 0.8763952821869488,
+      "ndcg@10": 0.8997293836767782,
+      "recall@1": 0.8166666666666668,
+      "recall@5": 0.9583333333333334,
+      "recall@10": 0.9700000000000001,
+      "mrr@10_std": 0.00010788647890723875
+    },
+    {
+      "system": "Learned global weights (no query conditioning)",
+      "seeds": 3,
+      "mrr@10": 0.8748650793650796,
+      "ndcg@10": 0.8985247756852477,
+      "recall@1": 0.8144444444444444,
+      "recall@5": 0.9566666666666667,
+      "recall@10": 0.9700000000000001,
+      "mrr@10_std": 0.00039283710065920216
+    },
+    {
+      "system": "AMRA - semantic",
+      "seeds": 3,
+      "mrr@10": 0.8752345679012347,
+      "ndcg@10": 0.898844751550382,
+      "recall@1": 0.815,
+      "recall@5": 0.9572222222222222,
+      "recall@10": 0.9700000000000001,
+      "mrr@10_std": 0.0006273333991452266
+    },
+    {
+      "system": "AMRA - keyword",
+      "seeds": 3,
+      "mrr@10": 0.8759523809523809,
+      "ndcg@10": 0.8994484536772157,
+      "recall@1": 0.8144444444444444,
+      "recall@5": 0.9577777777777778,
+      "recall@10": 0.9700000000000001,
+      "mrr@10_std": 0.0004185593612804234
+    },
+    {
+      "system": "AMRA - quality",
+      "seeds": 3,
+      "mrr@10": 0.876305114638448,
+      "ndcg@10": 0.8996867011155393,
+      "recall@1": 0.8155555555555555,
+      "recall@5": 0.9577777777777778,
+      "recall@10": 0.9700000000000001,
+      "mrr@10_std": 0.00046943396907802985
+    },
+    {
+      "system": "AMRA - evidence",
+      "seeds": 3,
+      "mrr@10": 0.8762125220458552,
+      "ndcg@10": 0.8996007851333964,
+      "recall@1": 0.8161111111111111,
+      "recall@5": 0.9577777777777778,
+      "recall@10": 0.9700000000000001,
+      "mrr@10_std": 0.0003050131532908305
+    },
+    {
+      "system": "AMRA - completeness",
+      "seeds": 3,
+      "mrr@10": 0.876305114638448,
+      "ndcg@10": 0.8996867011155394,
+      "recall@1": 0.8155555555555555,
+      "recall@5": 0.9577777777777778,
+      "recall@10": 0.9700000000000001,
+      "mrr@10_std": 0.00022741472615792576
+    },
+    {
+      "system": "AMRA - intent",
+      "seeds": 3,
+      "mrr@10": 0.8764162257495589,
+      "ndcg@10": 0.8997501107517206,
+      "recall@1": 0.8166666666666668,
+      "recall@5": 0.9583333333333334,
+      "recall@10": 0.9700000000000001,
+      "mrr@10_std": 0.00023305357652115907
+    },
+    {
+      "system": "AMRA - rerank",
+      "seeds": 3,
+      "mrr@10": 0.8716382275132274,
+      "ndcg@10": 0.896021767127056,
+      "recall@1": 0.81,
+      "recall@5": 0.955,
+      "recall@10": 0.9700000000000001,
+      "mrr@10_std": 1.1102230246251565e-16
+    },
+    {
+      "system": "AMRA cheap signals only",
+      "seeds": 3,
+      "mrr@10": 0.8716382275132274,
+      "ndcg@10": 0.896021767127056,
+      "recall@1": 0.81,
+      "recall@5": 0.955,
+      "recall@10": 0.9700000000000001,
+      "mrr@10_std": 1.1102230246251565e-16
+    }
+  ],
+  "significance": {
+    "AMRA vs Cross-encoder rerank": {
+      "mean_diff_mrr@10": 0.0014673721340388009,
+      "ci95_diff": [
+        -0.003936078042328041,
+        0.006958669532627861
+      ],
+      "p_value": 0.6135386461353864
+    },
+    "AMRA vs Learned global weights (no query conditioning)": {
+      "mean_diff_mrr@10": 0.0015302028218694883,
+      "ci95_diff": [
+        -0.0008257440476190477,
+        0.004452414021164019
+      ],
+      "p_value": 0.285971402859714
+    }
+  },
+  "calibration": {
+    "amra_ece": 0.03375436442734681,
+    "cross_encoder_ece": 0.02195982325201943
+  },
+  "early_exit": {
+    "exit_rate": 0.0,
+    "cascade_mrr@10": 0.8765390211640212,
+    "cascade_ndcg@10": 0.8998522471547438,
+    "cascade_recall@1": 0.8166666666666667,
+    "cascade_recall@5": 0.96,
+    "cascade_recall@10": 0.97,
+    "expensive_signal_calls_saved": 0.0
+  },
+  "mean_weights_by_intent": {
+    "quantity": {
+      "semantic": 0.012000000104308128,
+      "keyword": 0.6154000163078308,
+      "quality": 0.004999999888241291,
+      "evidence": 0.004999999888241291,
+      "completeness": 0.004900000058114529,
+      "intent": 0.007899999618530273,
+      "rerank": 0.349700003862381
+    },
+    "other": {
+      "semantic": 0.004999999888241291,
+      "keyword": 0.6190999746322632,
+      "quality": 0.0015999999595806003,
+      "evidence": 0.0015999999595806003,
+      "completeness": 0.0015999999595806003,
+      "intent": 0.00279999990016222,
+      "rerank": 0.3682999908924103
+    },
+    "procedure": {
+      "semantic": 0.005799999926239252,
+      "keyword": 0.5349000096321106,
+      "quality": 0.0017999999690800905,
+      "evidence": 0.0017999999690800905,
+      "completeness": 0.0017999999690800905,
+      "intent": 0.0032999999821186066,
+      "rerank": 0.4505999982357025
+    },
+    "definition": {
+      "semantic": 0.005799999926239252,
+      "keyword": 0.590499997138977,
+      "quality": 0.0017999999690800905,
+      "evidence": 0.0017999999690800905,
+      "completeness": 0.0017999999690800905,
+      "intent": 0.0032999999821186066,
+      "rerank": 0.39489999413490295
+    },
+    "person": {
+      "semantic": 0.005200000014156103,
+      "keyword": 0.4894999861717224,
+      "quality": 0.0015999999595806003,
+      "evidence": 0.0015999999595806003,
+      "completeness": 0.0015999999595806003,
+      "intent": 0.00279999990016222,
+      "rerank": 0.4977000057697296
+    },
+    "location": {
+      "semantic": 0.003000000026077032,
+      "keyword": 0.8137999773025513,
+      "quality": 0.0008999999845400453,
+      "evidence": 0.0010000000474974513,
+      "completeness": 0.0008999999845400453,
+      "intent": 0.0017999999690800905,
+      "rerank": 0.17870000004768372
+    },
+    "reason": {
+      "semantic": 0.005900000222027302,
+      "keyword": 0.553600013256073,
+      "quality": 0.0019000000320374966,
+      "evidence": 0.0019000000320374966,
+      "completeness": 0.0019000000320374966,
+      "intent": 0.0034000000450760126,
+      "rerank": 0.43140000104904175
+    },
+    "time": {
+      "semantic": 0.002899999963119626,
+      "keyword": 0.8952999711036682,
+      "quality": 0.0010000000474974513,
+      "evidence": 0.0010999999940395355,
+      "completeness": 0.0010000000474974513,
+      "intent": 0.0020000000949949026,
+      "rerank": 0.09679999947547913
+    }
+  },
+  "notes": "temporal signal unavailable (SQuAD passages carry no publication dates).",
+  "candidate_recall": 0.985,
+  "candidate_set": "BM25 top-20 \u222a dense top-20, RRF order",
+  "expensive_signal_cost_seconds": {
+    "rerank_seconds": 227.70765163400347,
+    "evidence_seconds": 276.75392827300857
+  }
+}

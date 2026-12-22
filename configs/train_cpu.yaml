@@ -1,0 +1,51 @@
+# CPU profile (also used for the smoke training in this repository).
+# Wall-clock budgets keep a laptop run bounded; remove time_budget_s for full runs.
+defaults:
+  precision: fp32
+  gradient_checkpointing: false
+  warmup_ratio: 0.06
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  log_steps: 20
+  save_total_limit: 1
+  seed: 42
+  rich_progress: false
+models:
+  embed:
+    learning_rate: 5.0e-4
+    batch_size: 48
+    max_steps: 3000
+    eval_steps: 500
+    save_steps: 500
+    time_budget_s: 1800
+    task_kwargs: {num_negatives: 1, curriculum: true, eval_queries: 300}
+  rank:
+    learning_rate: 3.0e-4
+    batch_size: 6          # x group_size 8 = 48 pairs per step
+    max_steps: 3000
+    eval_steps: 500
+    save_steps: 500
+    time_budget_s: 1800
+    task_kwargs: {group_size: 8, loss_type: hybrid, eval_queries: 150}
+  extract:
+    learning_rate: 5.0e-4
+    batch_size: 24
+    max_steps: 3000
+    eval_steps: 500
+    save_steps: 500
+    time_budget_s: 1800
+    task_kwargs: {eval_questions: 400}
+  query:
+    learning_rate: 1.0e-3
+    batch_size: 64
+    max_steps: 1500
+    eval_steps: 500
+    save_steps: 500
+    time_budget_s: 480
+  trust:
+    learning_rate: 5.0e-4
+    batch_size: 32
+    max_steps: 1000
+    eval_steps: 500
+    save_steps: 500
+    time_budget_s: 480

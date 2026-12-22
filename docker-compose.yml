@@ -1,0 +1,39 @@
+services:
+  searxng:
+    image: searxng/searxng:latest
+    profiles: ["live"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:-}
+    volumes:
+      - ./configs/searxng/settings.yml:/etc/searxng/settings.yml:ro
+
+  webnet:
+    build: .
+    image: webnet:latest
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      WEBNET_MODEL_DIR: /models/base          # a WebNet-Base folder (or a Hub id)
+      WEBNET_INDEX_DIR: /data/index
+      WEBNET_API_KEYS: ${WEBNET_API_KEYS:-}   # set to enable authentication
+      WEBNET_RATE_LIMIT: "120"
+      HF_TOKEN: ${HF_TOKEN:-}                 # only needed to download private models
+    volumes:
+      - ./checkpoints/base:/models/base:ro
+      - webnet-index:/data/index
+    restart: unless-stopped
+
+  crawler:
+    image: webnet:latest
+    profiles: ["crawl"]
+    entrypoint: ["/app/crawler/webnet-crawler", "-out", "/data/crawl/pages.jsonl", "-state", "/data/crawl/state.json",
+                 "-same-host", "-max-pages", "500"]
+    command: ["https://example.com/"]
+    volumes:
+      - webnet-crawl:/data/crawl
+
+volumes:
+  webnet-index:
+  webnet-crawl:

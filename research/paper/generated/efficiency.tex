@@ -1,0 +1,13 @@
+\begin{table}[t]\centering\small
+\caption{CPU latency (2 threads), milliseconds.}\label{tab:eff}
+\begin{tabular}{lrrr}\toprule
+Operation & P50 & P95 & P99 \\\midrule
+query\_analyze\_b1 & 2.645 & 2.795 & 2.880 \\
+embed\_query\_b1 & 1.822 & 1.917 & 1.943 \\
+embed\_docs\_b32 & 177.563 & 190.024 & 192.464 \\
+rerank\_20\_pairs & 147.916 & 153.069 & 153.087 \\
+extract\_10\_passages & 68.942 & 78.592 & 83.437 \\
+trust\_b1 & 14.906 & 19.859 & 20.050 \\
+bm25\_query\_1204\_passages & 0.087 & 0.115 & 0.126 \\
+\bottomrule\end{tabular}
+\end{table}

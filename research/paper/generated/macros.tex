@@ -1,0 +1,15 @@
+\newcommand{\NumTestQueries}{5,928}
+\newcommand{\NumPassages}{1,204}
+\newcommand{\DenseMRR}{0.147}
+\newcommand{\BMMRR}{0.868}
+\newcommand{\BestSecondMRR}{0.876}
+\newcommand{\BestSecondName}{AMRA (query-conditioned, all signals)}
+\newcommand{\AmraClaim}{AMRA (MRR@10 0.876) does not significantly outperform the best baseline (Cross-encoder rerank, 0.875; p=0.614).}
+\newcommand{\AblationSentence}{Query conditioning changes MRR@10 by +0.002 relative to query-independent learned weights (95\% CI -0.001 to +0.004, p=0.286).}
+\newcommand{\EmbedParams}{4.8M}
+\newcommand{\CandDepth}{40}
+\newcommand{\CandRecall}{0.985}
+\newcommand{\NumRerankQueries}{600}
+\newcommand{\NumAmraTrain}{600}
+\newcommand{\ContaminationSentence}{No article titles are shared between training and test; 11 of 1,204 test passages (0.9\%) share at least one 13-gram with training passages (0 shared titles).}
+\newcommand{\TrainingDescription}{embed: 638 steps in 30 min (4.8M params, stop: time\_budget); rank: 1213 steps in 30 min (4.8M params, stop: time\_budget); extract: 2318 steps in 30 min (4.8M params, stop: time\_budget); query: 1138 steps in 8 min (2.7M params, stop: time\_budget); trust: 1000 steps in 7 min (2.5M params, stop: max\_steps). All models were trained on 2 CPU cores with AdamW, warmup and cosine decay (configs/train\_cpu.yaml).}

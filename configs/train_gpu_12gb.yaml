@@ -1,0 +1,59 @@
+# 12 GB GPU (e.g. RTX 3060/4070).
+# Starting points: the trainer halves micro-batches automatically on CUDA OOM.
+defaults:
+  precision: bf16
+  gradient_checkpointing: true
+  warmup_ratio: 0.06
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  log_steps: 50
+  save_total_limit: 2
+  seed: 42
+  early_stopping_patience: 5
+models:
+  query:
+    preset: target
+    learning_rate: 0.001
+    batch_size: 256
+    grad_accum_steps: 1
+    max_steps: 20000
+    eval_steps: 1000
+    save_steps: 1000
+  embed:
+    preset: target
+    learning_rate: 0.0003
+    batch_size: 128
+    grad_accum_steps: 1
+    max_steps: 60000
+    eval_steps: 3000
+    save_steps: 3000
+    task_kwargs:
+      num_negatives: 2
+      curriculum: true
+  rank:
+    preset: target
+    learning_rate: 0.0002
+    batch_size: 16
+    grad_accum_steps: 2
+    max_steps: 60000
+    eval_steps: 3000
+    save_steps: 3000
+    task_kwargs:
+      group_size: 8
+      loss_type: hybrid
+  trust:
+    preset: target
+    learning_rate: 0.0005
+    batch_size: 128
+    grad_accum_steps: 1
+    max_steps: 10000
+    eval_steps: 500
+    save_steps: 500
+  extract:
+    preset: target
+    learning_rate: 0.0003
+    batch_size: 64
+    grad_accum_steps: 1
+    max_steps: 40000
+    eval_steps: 2000
+    save_steps: 2000

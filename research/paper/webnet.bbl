@@ -1,0 +1,74 @@
+\begin{thebibliography}{10}
+
+\bibitem{robertson2009bm25}
+S.~Robertson and H.~Zaragoza, ``The probabilistic relevance framework: {BM25}
+  and beyond,'' {\em Foundations and Trends in Information Retrieval}, vol.~3,
+  no.~4, pp.~333--389, 2009.
+
+\bibitem{karpukhin2020dpr}
+V.~Karpukhin, B.~O{\u{g}}uz, S.~Min, P.~Lewis, L.~Wu, S.~Edunov, D.~Chen, and
+  W.-t. Yih, ``Dense passage retrieval for open-domain question answering,'' in
+  {\em Proc. EMNLP}, 2020.
+
+\bibitem{oord2018cpc}
+A.~van~den Oord, Y.~Li, and O.~Vinyals, ``Representation learning with
+  contrastive predictive coding,'' {\em arXiv:1807.03748}, 2018.
+
+\bibitem{khattab2020colbert}
+O.~Khattab and M.~Zaharia, ``{ColBERT}: Efficient and effective passage search
+  via contextualized late interaction over {BERT},'' in {\em Proc. SIGIR},
+  2020.
+
+\bibitem{formal2021splade}
+T.~Formal, B.~Piwowarski, and S.~Clinchant, ``{SPLADE}: Sparse lexical and
+  expansion model for first stage ranking,'' in {\em Proc. SIGIR}, 2021.
+
+\bibitem{kusupati2022matryoshka}
+A.~Kusupati {\em et~al.}, ``Matryoshka representation learning,'' in {\em Proc.
+  NeurIPS}, 2022.
+
+\bibitem{cormack2009rrf}
+G.~V. Cormack, C.~L.~A. Clarke, and S.~B{\"u}ttcher, ``Reciprocal rank fusion
+  outperforms condorcet and individual rank learning methods,'' in {\em Proc.
+  SIGIR}, 2009.
+
+\bibitem{su2024roformer}
+J.~Su, M.~Ahmed, Y.~Lu, S.~Pan, W.~Bo, and Y.~Liu, ``{RoFormer}: Enhanced
+  transformer with rotary position embedding,'' {\em Neurocomputing}, vol.~568,
+  2024.
+
+\bibitem{zhang2019rmsnorm}
+B.~Zhang and R.~Sennrich, ``Root mean square layer normalization,'' in {\em
+  Proc. NeurIPS}, 2019.
+
+\bibitem{shazeer2020glu}
+N.~Shazeer, ``{GLU} variants improve transformer,'' {\em arXiv:2002.05202},
+  2020.
+
+\bibitem{ainslie2023gqa}
+J.~Ainslie, J.~Lee-Thorp, M.~de~Jong, Y.~Zemlyanskiy, F.~Lebr{\'o}n, and
+  S.~Sanghai, ``{GQA}: Training generalized multi-query transformer models from
+  multi-head checkpoints,'' in {\em Proc. EMNLP}, 2023.
+
+\bibitem{xin2020deebert}
+J.~Xin, R.~Tang, J.~Lee, Y.~Yu, and J.~Lin, ``{DeeBERT}: Dynamic early exiting
+  for accelerating {BERT} inference,'' in {\em Proc. ACL}, 2020.
+
+\bibitem{guo2017calibration}
+C.~Guo, G.~Pleiss, Y.~Sun, and K.~Q. Weinberger, ``On calibration of modern
+  neural networks,'' in {\em Proc. ICML}, 2017.
+
+\bibitem{rajpurkar2018squad2}
+P.~Rajpurkar, R.~Jia, and P.~Liang, ``Know what you don't know: Unanswerable
+  questions for {SQuAD},'' in {\em Proc. ACL}, 2018.
+
+\bibitem{nguyen2016msmarco}
+T.~Nguyen {\em et~al.}, ``{MS MARCO}: A human generated {MA}chine reading
+  {CO}mprehension dataset,'' {\em arXiv:1611.09268}, 2016.
+
+\bibitem{thakur2021beir}
+N.~Thakur, N.~Reimers, A.~R{\"u}ckl{\'e}, A.~Srivastava, and I.~Gurevych,
+  ``{BEIR}: A heterogeneous benchmark for zero-shot evaluation of information
+  retrieval models,'' in {\em NeurIPS Datasets and Benchmarks}, 2021.
+
+\end{thebibliography}
